@@ -1,0 +1,536 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=Inter:wght@400;500&display=swap');
+
+:root{
+    --paper-bg:#fdfaf3;
+    --paper-line:#e0d8c8;
+    --ink-black:#2c2c2c;
+    --ink-blue:#2a4d69;
+    --ink-red:#b22222;
+    --pencil-gray:#7d7d7d;
+    --notebook-border:#dcd0b9;
+    --accent-gold:#c5a059;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#f5efe1;
+    font-family:'Inter',sans-serif;
+    color:var(--ink-black);
+    line-height:1.6;
+}
+
+/*=======================
+        HEADINGS
+=======================*/
+
+h1,h2,h3,.serif{
+    font-family:'Crimson Pro',serif;
+    font-weight:700;
+    margin-bottom:40px;
+}
+
+/*=======================
+     NOTEBOOK PAGE
+=======================*/
+
+.notebook-page{
+
+    background-color:var(--paper-bg);
+
+    background-image:
+    linear-gradient(var(--paper-line) 1px,transparent 1px);
+
+    background-size:100% 2rem;
+
+    min-height:100vh;
+
+    max-width:1250px;
+
+    margin:25px auto;
+
+    padding:50px 55px 50px 85px;
+
+    position:relative;
+
+    border-left:5px solid var(--notebook-border);
+    border-right:1px solid var(--notebook-border);
+
+    box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+
+/* Red notebook line */
+
+.notebook-page::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:55px;
+
+    top:0;
+    bottom:0;
+
+    width:2px;
+
+    background:rgba(178,34,34,.25);
+}
+
+/*=======================
+    LANDING PAGE
+=======================*/
+
+.landing-container{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:60px;
+}
+
+.illustration-side{
+    flex:1;
+}
+
+.illustration-side img{
+
+    width:100%;
+
+    border-radius:10px;
+}
+
+.auth-side{
+
+    flex:1;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:12px;
+
+    border:1px solid var(--notebook-border);
+
+    box-shadow:5px 5px 0 var(--notebook-border);
+}
+
+/*=======================
+        TABS
+=======================*/
+
+.tabs{
+
+    display:flex;
+
+    border-bottom:2px solid var(--paper-line);
+
+    margin-bottom:30px;
+}
+
+.tab-btn{
+
+    flex:1;
+
+    padding:15px;
+
+    border:none;
+
+    background:none;
+
+    cursor:pointer;
+
+    color:var(--pencil-gray);
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.tab-btn.active{
+
+    color:var(--ink-blue);
+
+    border-bottom:3px solid var(--ink-blue);
+}
+
+/*=======================
+        FORMS
+=======================*/
+
+.form-group{
+
+    margin-bottom:22px;
+}
+
+label{
+
+    display:block;
+
+    margin-bottom:8px;
+
+    color:var(--ink-blue);
+
+    font-weight:600;
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+
+    padding:13px;
+
+    border:1px solid var(--notebook-border);
+
+    border-radius:7px;
+
+    background:var(--paper-bg);
+
+    font-size:15px;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:var(--ink-blue);
+
+    box-shadow:0 0 0 3px rgba(42,77,105,.12);
+}
+
+/*=======================
+        BUTTONS
+=======================*/
+
+.btn{
+
+    background:var(--ink-blue);
+
+    color:white;
+
+    border:none;
+
+    padding:13px 22px;
+
+    border-radius:7px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    background:#1f3f57;
+
+    transform:translateY(-2px);
+}
+
+/*=======================
+        NAVBAR
+=======================*/
+
+.dashboard-nav{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 40px;
+
+    background:white;
+
+    border-bottom:1px solid var(--notebook-border);
+
+    margin-bottom:30px;
+
+    position:sticky;
+
+    top:0;
+
+    z-index:100;
+}
+
+.user-profile{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    position:relative;
+
+    cursor:pointer;
+}
+
+.avatar{
+
+    width:45px;
+
+    height:45px;
+
+    border-radius:50%;
+
+    background:var(--ink-blue);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-weight:bold;
+}
+
+/*=======================
+      DROPDOWN
+=======================*/
+
+.dropdown-menu{
+
+    position:absolute;
+
+    right:0;
+
+    top:55px;
+
+    background:white;
+
+    border:1px solid var(--notebook-border);
+
+    border-radius:8px;
+
+    min-width:220px;
+
+    display:none;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.12);
+}
+
+.dropdown-menu a{
+
+    display:block;
+
+    padding:12px 15px;
+
+    color:#333;
+
+    text-decoration:none;
+}
+
+.dropdown-menu a:hover{
+
+    background:#f7f7f7;
+}
+
+.user-profile:hover .dropdown-menu{
+
+    display:block;
+}
+
+/*=======================
+    SECTION SPACING
+=======================*/
+
+.dashboard-section{
+
+    margin-top:35px;
+
+    margin-bottom:40px;
+}
+
+.header-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    margin-bottom:25px;
+}
+
+/*=======================
+       TABLE
+=======================*/
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    margin-top:25px;
+
+    background:white;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+th{
+
+    background:#f3f5f7;
+
+    color:var(--ink-black);
+
+    padding:15px;
+
+    text-align:left;
+
+    font-weight:600;
+}
+
+td{
+
+    padding:15px;
+
+    border-bottom:1px solid #ececec;
+}
+
+tr:hover{
+
+    background:#fafafa;
+}
+
+/*=======================
+        CARDS
+=======================*/
+
+.assignment-card{
+
+    background:white;
+
+    border:1px solid var(--notebook-border);
+
+    border-radius:10px;
+
+    padding:25px;
+
+    margin-bottom:20px;
+
+    transition:.25s;
+}
+
+.assignment-card:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/*=======================
+      STATUS BADGE
+=======================*/
+
+.status-badge{
+
+    padding:5px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+.status-pending{
+
+    background:#fff3cd;
+
+    color:#856404;
+}
+
+.status-submitted{
+
+    background:#d4edda;
+
+    color:#155724;
+}
+
+.status-graded{
+
+    background:#cce5ff;
+
+    color:#004085;
+}
+
+/*=======================
+      GRADED STAMP
+=======================*/
+
+.graded-mark{
+
+    position:absolute;
+
+    top:25px;
+
+    right:45px;
+
+    font-size:3rem;
+
+    font-family:'Crimson Pro',serif;
+
+    color:var(--ink-red);
+
+    border:3px solid var(--ink-red);
+
+    padding:8px 20px;
+
+    transform:rotate(15deg);
+
+    opacity:.75;
+}
+
+/*=======================
+      RESPONSIVE
+=======================*/
+
+@media(max-width:900px){
+
+.landing-container{
+
+    flex-direction:column;
+}
+
+.notebook-page{
+
+    padding:35px;
+}
+
+.dashboard-nav{
+
+    flex-direction:column;
+
+    gap:15px;
+}
+
+table{
+
+    display:block;
+
+    overflow-x:auto;
+}
+
+}
